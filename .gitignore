@@ -1,0 +1,26 @@
+# .NET build & publish outputs
+bin/
+obj/
+publish/
+App_Data/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Frontend dependencies & builds
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+appsettings.Secrets.json
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db

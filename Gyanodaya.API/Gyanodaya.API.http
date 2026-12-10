@@ -1,0 +1,6 @@
+@Gyanodaya.API_HostAddress = http://localhost:5152
+
+GET {{Gyanodaya.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
