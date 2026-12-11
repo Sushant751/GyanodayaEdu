@@ -18,6 +18,7 @@ dist-ssr/
 .env
 .env.*
 appsettings.Secrets.json
+Gyanodaya.API/appsettings.Production.json
 
 # Logs & OS files
 logs/

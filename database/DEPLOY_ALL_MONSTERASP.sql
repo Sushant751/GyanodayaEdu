@@ -1,5 +1,5 @@
 -- Combined Gyanodaya Academy deployment script for pre-created SQL Server databases (MonsterASP.NET / Azure SQL)
--- Generated: 2026-12-10 20:26:14
+-- Generated: 2026-12-11 22:59:07
 SET ANSI_NULLS ON;
 GO
 SET QUOTED_IDENTIFIER ON;

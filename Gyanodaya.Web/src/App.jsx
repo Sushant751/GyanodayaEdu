@@ -9,7 +9,12 @@ import FunCursorLayer from './FunCursorLayer.jsx'
 import { triggerBurstAt, useCursorCapable } from './funCursorUtils.js'
 import { AppOwlBuddy, GyanuMascot, LoginFloatingCartoons } from './LandingCartoons.jsx'
 
-const API_URL = import.meta.env.VITE_API_URL || `http://${window.location.hostname || 'localhost'}:5180`
+const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+const API_URL = import.meta.env.VITE_API_URL || (
+  isLocalHost
+    ? `http://${window.location.hostname || 'localhost'}:5180`
+    : 'https://gyanodayaacademy.runasp.net'
+)
 const todayLabel = new Intl.DateTimeFormat(undefined, { dateStyle: 'full' }).format(new Date())
 const dateInputToday = new Date().toISOString().slice(0, 10)
 
