@@ -10,11 +10,13 @@ namespace Gyanodaya.API.Controllers;
 public sealed class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
+    private readonly IExamService _examService;
     private readonly IHostEnvironment _environment;
 
-    public AuthController(IAuthService authService, IHostEnvironment environment)
+    public AuthController(IAuthService authService, IExamService examService, IHostEnvironment environment)
     {
         _authService = authService;
+        _examService = examService;
         _environment = environment;
     }
 
@@ -72,10 +74,29 @@ public sealed class AuthController : ControllerBase
         });
     }
 
+    [AllowAnonymous]
+    [HttpPost("student-login")]
+    public async Task<IActionResult> StudentLogin([FromBody] StudentLoginRequest request)
+    {
+        var (response, error) = await _examService.StudentLoginAsync(request);
+        if (response is null)
+            return Unauthorized(new { message = error ?? "Invalid student credentials." });
+        return Ok(response);
+    }
+
     [Authorize]
     [HttpGet("access")]
     public async Task<IActionResult> GetAccess()
     {
+        if (string.Equals(User.FindFirstValue("account_type"), "student", StringComparison.OrdinalIgnoreCase))
+        {
+            return Ok(new CurrentAccessResponse(
+                ["Student"],
+                new Dictionary<string, IReadOnlyList<string>>
+                {
+                    ["/student-exams"] = ["View", "Add"]
+                }));
+        }
         var userIdValue = User.FindFirstValue("sub") ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (!long.TryParse(userIdValue, out var userId))
             return Unauthorized();

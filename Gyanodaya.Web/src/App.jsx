@@ -8,6 +8,8 @@ import PublicLanding from './PublicLanding.jsx'
 import FunCursorLayer from './FunCursorLayer.jsx'
 import { triggerBurstAt, useCursorCapable } from './funCursorUtils.js'
 import { AppOwlBuddy, GyanuMascot, LoginFloatingCartoons } from './LandingCartoons.jsx'
+import AttendancePage from './AttendancePage.jsx'
+import { AdminExamsPage, StudentExamPortal } from './ExamsModule.jsx'
 
 const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const API_URL = isLocalHost
@@ -22,6 +24,9 @@ const menuItems = [
   { label: 'View Enquiry', icon: '☰', path: '/enquiries/view' },
   { label: 'Student Registration', icon: '＋', path: '/registration' },
   { label: 'View Registration', icon: '▤', path: '/students' },
+  { label: 'Attendance', icon: '✓', path: '/attendance' },
+  { label: 'Exams', icon: '✎', path: '/exams' },
+  { label: 'Student Exams', icon: '★', path: '/student-exams' },
   { label: 'Master Data', icon: '❖', path: '/masters' },
   { label: 'Role Management', icon: '⚿', path: '/admin/roles' },
 ]
@@ -181,6 +186,7 @@ function useApiData(token, path) {
 }
 
 function Login({ onLogin, notice = '', onBack, funEnabled = true, onToggleFun, customCursorActive = false, onCelebrate }) {
+  const [loginMode, setLoginMode] = useState('staff')
   const [userName, setUserName] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -191,15 +197,19 @@ function Login({ onLogin, notice = '', onBack, funEnabled = true, onToggleFun, c
     setError('')
     setBusy(true)
     try {
-      const response = await fetch(`${API_URL}/api/v1/auth/login`, {
+      const endpoint = loginMode === 'student' ? '/api/v1/auth/student-login' : '/api/v1/auth/login'
+      const payload = loginMode === 'student'
+        ? { identifier: userName, password }
+        : { userName, password }
+      const response = await fetch(`${API_URL}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ userName, password }),
+        body: JSON.stringify(payload),
       })
       const result = await response.json()
       if (!response.ok) {
-        throw new Error(result.message || 'Unable to sign in. Check your username and password.')
+        throw new Error(result.message || 'Unable to sign in. Check your credentials.')
       }
       if (funEnabled && onCelebrate) {
         onCelebrate(window.innerWidth / 2, window.innerHeight * 0.4, 18)
@@ -236,18 +246,41 @@ function Login({ onLogin, notice = '', onBack, funEnabled = true, onToggleFun, c
             </div>
           )}
         </div>
-        <p className="eyebrow">INSTITUTE MANAGEMENT</p>
-        <h1>Welcome back</h1>
-        <p className="login-description">Sign in to continue to your academy workspace.</p>
+        <div className="login-mode-tabs" role="tablist" aria-label="Login type">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={loginMode === 'staff'}
+            className={loginMode === 'staff' ? 'active' : ''}
+            onClick={() => { setLoginMode('staff'); setError('') }}>
+            Staff / Admin
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={loginMode === 'student'}
+            className={loginMode === 'student' ? 'active' : ''}
+            onClick={() => { setLoginMode('student'); setError('') }}>
+            Student Exam Login
+          </button>
+        </div>
+        <p className="eyebrow">{loginMode === 'student' ? 'STUDENT EXAM PORTAL' : 'INSTITUTE MANAGEMENT'}</p>
+        <h1>{loginMode === 'student' ? 'Student Login' : 'Welcome back'}</h1>
+        <p className="login-description">
+          {loginMode === 'student'
+            ? 'Sign in with your Admission No., Redg No., Email, or Mobile to take exams and view scores.'
+            : 'Sign in to continue to your academy workspace.'}
+        </p>
         {(error || notice) && <div className="login-error" role="alert">{error || notice}</div>}
-        <label htmlFor="username">Username</label>
+        <label htmlFor="username">{loginMode === 'student' ? 'Admission No. / Redg No. / Email / Mobile' : 'Username'}</label>
         <input id="username" autoComplete="username" required value={userName}
+          placeholder={loginMode === 'student' ? 'e.g. GA-2026-100001 or mobile' : 'Enter username'}
           onChange={(event) => setUserName(event.target.value)} />
         <label htmlFor="password">Password</label>
         <input id="password" type="password" autoComplete="current-password" required value={password}
           onChange={(event) => setPassword(event.target.value)} />
         <button className="sign-in-button" type="submit" disabled={busy}>
-          {busy ? 'Signing in…' : 'Sign in'}
+          {busy ? 'Signing in…' : loginMode === 'student' ? 'Sign in to Exam Portal' : 'Sign in'}
         </button>
         {onBack && (
           <button type="button" className="login-back-home" onClick={onBack}>
@@ -4231,8 +4264,13 @@ function App() {
     sessionStorage.setItem('gyanodaya.accessToken', result.accessToken)
     const signedInUser = {
       fullName: result.fullName,
-      userId: result.userId,
+      userId: result.userId ?? result.studentId,
+      studentId: result.studentId ?? null,
+      admissionNumber: result.admissionNumber ?? null,
+      registrationNumber: result.registrationNumber ?? null,
       branchId: result.branchId ?? null,
+      branchName: result.branchName ?? null,
+      courseName: result.courseName ?? null,
       roles: result.roles || [],
       permissions: result.permissions || {},
     }
@@ -4240,6 +4278,10 @@ function App() {
     setSessionNotice('')
     setToken(result.accessToken)
     setUser(signedInUser)
+    if (result.studentId) {
+      setActivePage('Student Exams')
+      window.location.hash = pageHash('Student Exams')
+    }
   }
 
   async function logout() {
@@ -4370,7 +4412,32 @@ function App() {
               <p>Your account currently has no enabled pages. Contact your Super Administrator to enable access.</p>
             </section>
           ) : currentPage === 'Dashboard' ? <Dashboard token={token} /> :
-            currentPage === 'Role Management'
+            currentPage === 'Attendance' ? (
+              <AttendancePage
+                token={token}
+                user={user}
+                permissions={user?.permissions?.['/attendance'] || []}
+                getApiData={getApiData}
+                requestJson={requestJson}
+                exportToExcel={exportToExcel}
+                exportToPdf={exportToPdf}
+              />
+            ) : currentPage === 'Exams' ? (
+              <AdminExamsPage
+                token={token}
+                user={user}
+                permissions={user?.permissions?.['/exams'] || []}
+                getApiData={getApiData}
+                requestJson={requestJson}
+              />
+            ) : currentPage === 'Student Exams' ? (
+              <StudentExamPortal
+                token={token}
+                user={user}
+                getApiData={getApiData}
+                requestJson={requestJson}
+              />
+            ) : currentPage === 'Role Management'
               ? <RoleManagement token={token} user={user} permissions={user?.permissions?.['/admin/roles'] || []} onAccessUpdated={refreshAccess} />
               : <ModulePage page={currentPage} token={token} user={user}
                   permissions={user?.permissions?.[menuItems.find((item) => item.label === currentPage)?.path] || []}
