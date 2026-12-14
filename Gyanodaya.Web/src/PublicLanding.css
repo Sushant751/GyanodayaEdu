@@ -383,11 +383,10 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 18%, rgba(29, 100, 216, 0.14), transparent 45%),
-    radial-gradient(circle at 90% 82%, rgba(245, 183, 0, 0.2), transparent 40%),
-    linear-gradient(120deg, #dceeff 0%, #f5faff 50%, #cde7ff 100%);
-  padding: 42px 0 38px;
-  border-bottom: 2px solid #bfdbfe;
+    linear-gradient(115deg, rgba(226, 241, 255, 0.68) 0%, rgba(246, 251, 255, 0.52) 52%, rgba(214, 235, 255, 0.64) 100%),
+    url('/institute-hero-bg.svg') center bottom / cover no-repeat;
+  padding: 46px 0 42px;
+  border-bottom: 2px solid #93c5fd;
 }
 
 .pub-hero-orb {
@@ -520,6 +519,7 @@
   font-weight: 900;
   color: #0b2545;
   letter-spacing: -0.025em;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
 }
 
 .pub-slogan-bar {
@@ -1147,7 +1147,9 @@
 }
 
 .pub-facilities-left {
-  background: linear-gradient(155deg, #52677d 0%, #3d5166 100%);
+  background:
+    linear-gradient(155deg, rgba(11, 37, 69, 0.78) 0%, rgba(30, 58, 95, 0.76) 100%),
+    url('/institute-hero-bg.svg') center center / cover no-repeat;
   display: grid;
   place-items: center;
   padding: 52px 24px;
@@ -1224,7 +1226,9 @@
 }
 
 .pub-testimonial-section {
-  background: linear-gradient(180deg, #445a71 0%, #374a5f 100%);
+  background:
+    linear-gradient(180deg, rgba(11, 37, 69, 0.84) 0%, rgba(21, 51, 88, 0.88) 100%),
+    url('/institute-hero-bg.svg') center center / cover no-repeat;
   color: #ffffff;
   padding: 48px 0;
   text-align: center;

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#cfe6ff"/>
+      <stop offset="48%" stop-color="#eaf4ff"/>
+      <stop offset="100%" stop-color="#d7ecff"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="78%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#fef3c7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="buildingMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="buildingWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#c7dcf8"/>
+    </linearGradient>
+    <linearGradient id="roofNavy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b2545"/>
+      <stop offset="50%" stop-color="#17447d"/>
+      <stop offset="100%" stop-color="#0b2545"/>
+    </linearGradient>
+    <linearGradient id="windowGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="lawnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86efac" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Warm Sunlight -->
+  <rect width="1920" height="900" fill="url(#skyGrad)"/>
+  <rect width="1920" height="900" fill="url(#sunGlow)"/>
+
+  <!-- Soft Clouds -->
+  <g fill="#ffffff" opacity="0.68">
+    <ellipse cx="260" cy="145" rx="145" ry="38"/>
+    <ellipse cx="345" cy="130" rx="95" ry="32"/>
+    <ellipse cx="1120" cy="115" rx="165" ry="34"/>
+    <ellipse cx="1220" cy="105" rx="100" ry="28"/>
+    <ellipse cx="1640" cy="170" rx="135" ry="30"/>
+  </g>
+
+  <!-- Distant Campus Hills / Horizon -->
+  <path d="M0,690 Q420,610 860,665 T1920,640 L1920,900 L0,900 Z" fill="#bfdbfe" opacity="0.55"/>
+
+  <!-- Back Campus Trees Left & Right -->
+  <g opacity="0.45">
+    <circle cx="150" cy="605" r="76" fill="#2563eb"/>
+    <circle cx="220" cy="625" r="58" fill="#1d4ed8"/>
+    <circle cx="1720" cy="595" r="82" fill="#2563eb"/>
+    <circle cx="1815" cy="620" r="64" fill="#1d4ed8"/>
+  </g>
+
+  <!-- Institute Building Complex (Center-Right Academic Campus Architecture) -->
+  <g opacity="0.82">
+    <!-- Left Academic Wing -->
+    <rect x="330" y="420" width="380" height="270" rx="4" fill="url(#buildingWing)" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="318" y="404" width="404" height="22" rx="4" fill="url(#roofNavy)"/>
+    <rect x="318" y="424" width="404" height="5" fill="#f5b700"/>
+    <!-- Left Wing Windows (2 floors x 5 bays) -->
+    <g fill="url(#windowGlass)" opacity="0.58">
+      <rect x="360" y="458" width="44" height="68" rx="5"/>
+      <rect x="424" y="458" width="44" height="68" rx="5"/>
+      <rect x="488" y="458" width="44" height="68" rx="5"/>
+      <rect x="552" y="458" width="44" height="68" rx="5"/>
+      <rect x="616" y="458" width="44" height="68" rx="5"/>
+      <rect x="360" y="556" width="44" height="72" rx="5"/>
+      <rect x="424" y="556" width="44" height="72" rx="5"/>
+      <rect x="488" y="556" width="44" height="72" rx="5"/>
+      <rect x="552" y="556" width="44" height="72" rx="5"/>
+      <rect x="616" y="556" width="44" height="72" rx="5"/>
+    </g>
+
+    <!-- Right Academic Wing -->
+    <rect x="1210" y="420" width="380" height="270" rx="4" fill="url(#buildingWing)" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="1198" y="404" width="404" height="22" rx="4" fill="url(#roofNavy)"/>
+    <rect x="1198" y="424" width="404" height="5" fill="#f5b700"/>
+    <!-- Right Wing Windows -->
+    <g fill="url(#windowGlass)" opacity="0.58">
+      <rect x="1256" y="458" width="44" height="68" rx="5"/>
+      <rect x="1320" y="458" width="44" height="68" rx="5"/>
+      <rect x="1384" y="458" width="44" height="68" rx="5"/>
+      <rect x="1448" y="458" width="44" height="68" rx="5"/>
+      <rect x="1512" y="458" width="44" height="68" rx="5"/>
+      <rect x="1256" y="556" width="44" height="72" rx="5"/>
+      <rect x="1320" y="556" width="44" height="72" rx="5"/>
+      <rect x="1384" y="556" width="44" height="72" rx="5"/>
+      <rect x="1448" y="556" width="44" height="72" rx="5"/>
+      <rect x="1512" y="556" width="44" height="72" rx="5"/>
+    </g>
+
+    <!-- Central Grand Institute Block -->
+    <rect x="690" y="340" width="540" height="350" rx="4" fill="url(#buildingMain)" stroke="#60a5fa" stroke-width="2.5"/>
+    <!-- Classical Pediment Roof & Dome Cupola -->
+    <ellipse cx="960" cy="240" rx="68" ry="44" fill="#17447d" stroke="#f5b700" stroke-width="3"/>
+    <rect x="954" y="172" width="12" height="30" rx="4" fill="#f5b700"/>
+    <circle cx="960" cy="168" r="10" fill="#f5b700"/>
+    <polygon points="665,342 960,248 1255,342" fill="url(#roofNavy)" stroke="#f5b700" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Emblem / Clock Medallion on Pediment -->
+    <circle cx="960" cy="304" r="24" fill="#ffffff" stroke="#f5b700" stroke-width="4"/>
+    <circle cx="960" cy="304" r="14" fill="none" stroke="#0b2545" stroke-width="2.5"/>
+    <path d="M960,295 L960,304 L967,308" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Columns on Central Portico -->
+    <g fill="#ffffff" stroke="#93c5fd" stroke-width="2">
+      <rect x="742" y="376" width="28" height="296" rx="4"/>
+      <rect x="822" y="376" width="28" height="296" rx="4"/>
+      <rect x="1070" y="376" width="28" height="296" rx="4"/>
+      <rect x="1150" y="376" width="28" height="296" rx="4"/>
+    </g>
+    <!-- Gold Column Capitals -->
+    <g fill="#f5b700">
+      <rect x="736" y="368" width="40" height="10" rx="2"/>
+      <rect x="816" y="368" width="40" height="10" rx="2"/>
+      <rect x="1064" y="368" width="40" height="10" rx="2"/>
+      <rect x="1144" y="368" width="40" height="10" rx="2"/>
+    </g>
+
+    <!-- Grand Arched Entrance Doorway -->
+    <path d="M895,690 L895,550 A65,65 0 0,1 1025,550 L1025,690 Z" fill="#0b2545"/>
+    <path d="M907,690 L907,554 A53,53 0 0,1 1013,554 L1013,690 Z" fill="url(#windowGlass)" opacity="0.72"/>
+    <line x1="960" y1="502" x2="960" y2="690" stroke="#f5b700" stroke-width="3"/>
+
+    <!-- Upper Center Arched Windows -->
+    <path d="M908,468 L908,420 A52,42 0 0,1 1012,420 L1012,468 Z" fill="url(#windowGlass)" opacity="0.65"/>
+
+    <!-- Grand Entrance Steps -->
+    <rect x="710" y="676" width="500" height="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="688" y="692" width="544" height="16" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  </g>
+
+  <!-- Campus Courtyard & Walkway -->
+  <rect x="0" y="708" width="1920" height="192" fill="url(#lawnGrad)"/>
+  <polygon points="820,708 1100,708 1280,900 640,900" fill="url(#pathGrad)"/>
+
+  <!-- Foreground Subtle Smart Lab & Campus Accents (Left & Right Corners) -->
+  <g opacity="0.28">
+    <!-- Left Tree & Lamp Post -->
+    <rect x="112" y="540" width="8" height="180" fill="#0b2545"/>
+    <circle cx="116" cy="534" r="14" fill="#f5b700"/>
+    <!-- Right Lamp Post -->
+    <rect x="1800" y="540" width="8" height="180" fill="#0b2545"/>
+    <circle cx="1804" cy="534" r="14" fill="#f5b700"/>
+  </g>
+
+  <!-- Subtle Geometric Tech Grid Overlay (Computer Institute Feel) -->
+  <g stroke="#1d64d8" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="180" x2="1920" y2="180"/>
+    <line x1="0" y1="360" x2="1920" y2="360"/>
+    <line x1="0" y1="540" x2="1920" y2="540"/>
+    <line x1="320" y1="0" x2="320" y2="900"/>
+    <line x1="640" y1="0" x2="640" y2="900"/>
+    <line x1="960" y1="0" x2="960" y2="900"/>
+    <line x1="1280" y1="0" x2="1280" y2="900"/>
+    <line x1="1600" y1="0" x2="1600" y2="900"/>
+  </g>
+</svg>
