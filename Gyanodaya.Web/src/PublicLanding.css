@@ -740,7 +740,130 @@
 }
 
 .pub-about-section {
-  padding: 36px 0;
+  padding: 46px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.pub-about-banner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.pub-about-banner-head h2 {
+  margin: 0 0 4px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #0b2545;
+}
+
+.pub-about-trust-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pub-about-trust-pills span {
+  background: #eff6ff;
+  color: #0b2545;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pub-vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+
+.pub-vm-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 4px solid #1d64d8;
+  box-shadow: 0 8px 20px rgba(11, 37, 69, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pub-vm-card:hover {
+  transform: translateY(-3px);
+  border-left-color: #f5b700;
+  box-shadow: 0 12px 24px rgba(11, 37, 69, 0.11);
+}
+
+.pub-vm-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.pub-vm-card h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0b2545;
+}
+
+.pub-vm-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.pub-about-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pub-about-mini-stats {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+
+.pub-about-mini-stats div {
+  background: #0b2545;
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 10px 6px;
+}
+
+.pub-about-mini-stats strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  color: #f5b700;
+}
+
+.pub-about-mini-stats span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+@media (max-width: 720px) {
+  .pub-vm-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pub-about-grid {

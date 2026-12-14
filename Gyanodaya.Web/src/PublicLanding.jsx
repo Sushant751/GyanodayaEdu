@@ -398,63 +398,130 @@ export default function PublicLanding({
       </section>
 
       <section className="pub-about-section pub-reveal" id="pub-about">
-        <div className="pub-container pub-about-grid">
-          <div className="pub-about-copy">
-            <small className="pub-kicker">About Us</small>
-            <h2>Welcome to GYANODAYA ACADEMY</h2>
-            <p className="pub-subtitle">Open Account Today</p>
-            <p>
-              To be a premier educational institute offering career-building computer, accounting, and vocational skills
-              that prepare learners for modern digital workplaces across study centers.
-            </p>
-            <h3>Our Specialties</h3>
-            <div className="pub-specialty-grid">
-              <div className="pub-specialty-item">
-                <span>01</span>
-                <div>
-                  <strong>Experience Faculty</strong>
-                  <p>Dedicated instructors providing hands-on guidance in software, Tally, and coding labs.</p>
-                </div>
-              </div>
-              <div className="pub-specialty-item">
-                <span>02</span>
-                <div>
-                  <strong>Quality Education</strong>
-                  <p>Structured curriculum aligned with industry standards and practical assessments.</p>
-                </div>
-              </div>
-              <div className="pub-specialty-item">
-                <span>03</span>
-                <div>
-                  <strong>Global Certificate</strong>
-                  <p>QR &amp; unique key verified completion certificates tracked centrally online.</p>
-                </div>
-              </div>
-              <div className="pub-specialty-item">
-                <span>04</span>
-                <div>
-                  <strong>Personal Attention</strong>
-                  <p>Focused batch sizes ensuring practical confidence for every student.</p>
-                </div>
-              </div>
+        <div className="pub-container">
+          <div className="pub-about-banner-head">
+            <div>
+              <small className="pub-kicker">About Us</small>
+              <h2>About GYANODAYA ACADEMY</h2>
+              <p className="pub-subtitle">Centre for Excellence in Computer, Accounting &amp; Career Education</p>
+            </div>
+            <div className="pub-about-trust-pills">
+              <span>🏛️ Authorized Centers</span>
+              <span>💻 100% Practical Labs</span>
+              <span>✅ QR Verified Certificates</span>
             </div>
           </div>
 
-          <aside className="pub-notice-card">
-            <div className="pub-notice-head">
-              <h3>Notice Board</h3>
-              <span className="pub-notice-live">Updated</span>
-            </div>
-            <div className="pub-notice-list">
-              {SAMPLE_NOTICES.map((notice) => (
-                <article key={notice.title} className="pub-notice-item">
-                  <small>{notice.date}</small>
-                  <strong>{notice.title}</strong>
-                  <p>{notice.meta}</p>
+          <div className="pub-about-grid">
+            <div className="pub-about-copy">
+              <p>
+                <strong>Gyanodaya Academy</strong> is a premier computer and vocational training institute dedicated to
+                equipping students with job-ready digital skills, accounting expertise, and real-world software
+                proficiency. Across our Head Office and authorized study centers in Odisha, we combine structured
+                curriculum with hands-on lab practice so every learner builds genuine workplace confidence.
+              </p>
+              <p>
+                From foundational courses like <strong>DCA</strong> and <strong>Tally</strong> to career diplomas such
+                as <strong>ADCA</strong>, <strong>PGDCA</strong>, and <strong>NIELIT &apos;O&apos; Level</strong>,
+                every student benefits from live attendance tracking, an online MCQ examination portal, and centrally
+                verifiable QR &amp; key certificates.
+              </p>
+
+              <div className="pub-vm-grid">
+                <article className="pub-vm-card">
+                  <div className="pub-vm-icon" aria-hidden="true">🎯</div>
+                  <div>
+                    <h4>Our Vision</h4>
+                    <p>
+                      To build a digitally empowered generation prepared for government, corporate, and entrepreneurial
+                      careers through accessible, high-standard computer education.
+                    </p>
+                  </div>
                 </article>
-              ))}
+                <article className="pub-vm-card">
+                  <div className="pub-vm-icon" aria-hidden="true">🚀</div>
+                  <div>
+                    <h4>Our Mission</h4>
+                    <p>
+                      To deliver practical lab-driven training, personal faculty mentorship, transparent online
+                      assessments, and authentic certifications at affordable course fees.
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+              <h3>Why Students Choose Gyanodaya</h3>
+              <div className="pub-specialty-grid">
+                <div className="pub-specialty-item">
+                  <span>01</span>
+                  <div>
+                    <strong>Experienced Faculty</strong>
+                    <p>Dedicated instructors providing hands-on guidance in software, Tally, and coding labs.</p>
+                  </div>
+                </div>
+                <div className="pub-specialty-item">
+                  <span>02</span>
+                  <div>
+                    <strong>Quality Curriculum</strong>
+                    <p>Industry-aligned syllabus with regular practical assignments and online MCQ exams.</p>
+                  </div>
+                </div>
+                <div className="pub-specialty-item">
+                  <span>03</span>
+                  <div>
+                    <strong>Verified Certification</strong>
+                    <p>QR &amp; unique key verified completion certificates tracked centrally online.</p>
+                  </div>
+                </div>
+                <div className="pub-specialty-item">
+                  <span>04</span>
+                  <div>
+                    <strong>Personal Attention</strong>
+                    <p>Focused batch sizes ensuring one-on-one practical confidence for every student.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pub-about-actions">
+                <button type="button" className="pub-btn-primary pub-shimmer-btn" onClick={() => scrollToSection('pub-courses')}>
+                  Explore Our Courses →
+                </button>
+                <button type="button" className="pub-btn-outline" onClick={onGoToLogin}>
+                  Student &amp; Staff Login
+                </button>
+              </div>
             </div>
-          </aside>
+
+            <aside className="pub-notice-card">
+              <div className="pub-notice-head">
+                <h3>Notice Board</h3>
+                <span className="pub-notice-live">Updated</span>
+              </div>
+              <div className="pub-notice-list">
+                {SAMPLE_NOTICES.map((notice) => (
+                  <article key={notice.title} className="pub-notice-item">
+                    <small>{notice.date}</small>
+                    <strong>{notice.title}</strong>
+                    <p>{notice.meta}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="pub-about-mini-stats">
+                <div>
+                  <strong>{homeData.stats.activeCourses}+</strong>
+                  <span>Active Courses</span>
+                </div>
+                <div>
+                  <strong>{homeData.stats.activeBranches}</strong>
+                  <span>Study Centers</span>
+                </div>
+                <div>
+                  <strong>{homeData.stats.registeredStudents}</strong>
+                  <span>Students</span>
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
 
